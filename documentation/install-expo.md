@@ -6,6 +6,9 @@ This guide explains how to install and set up the Reclaim InApp SDK for React Na
 
 - A [Reclaim account](https://dev.reclaimprotocol.org/explore) where you've created an app and have the app id, app secret.
 - A provider id that you've added to your app in [Reclaim Devtools](https://dev.reclaimprotocol.org/explore).
+- React Native 0.75 or later on iOS. The SDK installs the
+  [Reclaim iOS SDK](https://github.com/reclaimprotocol/reclaim-inapp-ios-sdk) with
+  Swift Package Manager, which needs React Native 0.75 or later.
 
 ## Example
 
@@ -160,10 +163,15 @@ Prefer this over `android.uniquePackageNames=false` in `gradle.properties`. That
 
 ### iOS build issues
 
-Incase you get errors which say `CocoaPods could not find compatible versions for pod "ReclaimInAppSdk"`, run the following in your project's `ios/` directory:
+The Reclaim iOS SDK is a Swift package. `pod install` adds it to your Pods
+project, and adds a `[Reclaim] Embed Swift Package Frameworks` build phase to
+your app target to embed the SDK's frameworks. You don't need to add the SDK to
+your `Podfile`.
 
-```sh
-bundle exec pod update ReclaimInAppSdk
-# or
-pod update ReclaimInAppSdk
-```
+- If Xcode fails to resolve the `reclaim-inapp-ios-sdk` package, or still uses
+  an old SDK version, choose **File > Packages > Reset Package Caches** in Xcode,
+  then build again.
+- If your app crashes at launch with `Library not loaded: @rpath/Flutter.framework`,
+  run `pod install` again so that it adds the embed build phase.
+- Remove any `pod 'ReclaimInAppSdk'` line from your `Podfile`. CocoaPods trunk is
+  read-only, so the pod no longer receives updates.

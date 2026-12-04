@@ -112,6 +112,7 @@
 				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
 				FEC6E56B73F5C2087291C5F4 /* [CP] Embed Pods Frameworks */,
 				E4C59546ABCC7901085CB069 /* [CP] Copy Pods Resources */,
+				F57447B1014304D725F0695E /* [Reclaim] Embed Swift Package Frameworks */,
 			);
 			buildRules = (
 			);
@@ -221,6 +222,25 @@
 			shellPath = /bin/sh;
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-InappRnSdkExample/Pods-InappRnSdkExample-resources.sh\"\n";
 			showEnvVarsInLog = 0;
+		};
+		F57447B1014304D725F0695E /* [Reclaim] Embed Swift Package Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "[Reclaim] Embed Swift Package Frameworks";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "# Added by InappRnSdk.podspec on `pod install`. Embeds the dynamic\n# frameworks of the Reclaim iOS SDK Swift package. Some aren't linked but\n# loaded at runtime (App.framework, Dart native assets), so this embeds\n# every framework of the package's binary targets.\nset -euo pipefail\n\ndestination=\"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}\"\nartifacts=\"${BUILD_DIR%/Build/*}/SourcePackages/artifacts/reclaim-inapp-ios-sdk\"\nmkdir -p \"$destination\"\n\nfor source in \"${BUILT_PRODUCTS_DIR}\"/*.framework; do\n  [ -d \"$source\" ] || continue\n  name=\"$(basename \"$source\" .framework)\"\n  # Xcode copies Swift package binary targets to the top of the build\n  # products; CocoaPods builds and embeds its frameworks separately. If\n  # the package's artifacts aren't in the default location, embed every\n  # framework there.\n  if [ -d \"$artifacts\" ] && [ -z \"$(find \"$artifacts\" -maxdepth 2 -name \"${name}.xcframework\" -print -quit)\" ]; then\n    continue\n  fi\n  # Static frameworks are linked into the app and aren't embedded.\n  file -b \"${source}/${name}\" | grep -q \"dynamically linked shared library\" || continue\n\n  echo \"Embedding ${name}.framework\"\n  rsync -a --delete --exclude Headers --exclude PrivateHeaders --exclude Modules \"${source}/\" \"${destination}/${name}.framework/\"\n  if [ \"${CODE_SIGNING_ALLOWED:-NO}\" = \"YES\" ] && [ -n \"${EXPANDED_CODE_SIGN_IDENTITY:-}\" ]; then\n    codesign --force --sign \"$EXPANDED_CODE_SIGN_IDENTITY\" ${OTHER_CODE_SIGN_FLAGS:-} --preserve-metadata=identifier,entitlements \"${destination}/${name}.framework\"\n  fi\ndone\n";
 		};
 		FEC6E56B73F5C2087291C5F4 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
