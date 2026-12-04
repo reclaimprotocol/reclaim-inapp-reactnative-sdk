@@ -1,5 +1,18 @@
 # Migration
 
+## Swift Package Manager on iOS
+
+The Reclaim iOS SDK is now installed with Swift Package Manager. CocoaPods trunk
+is read-only, so the `ReclaimInAppSdk` pod no longer receives updates.
+
+- Use React Native 0.75 or later.
+- Remove any `pod 'ReclaimInAppSdk'` line from your `Podfile`.
+- Run `pod install` in your `ios/` directory. It adds the SDK's Swift package to
+  your Pods project and adds a `[Reclaim] Embed Swift Package Frameworks` build
+  phase to your app target. Commit the change to your Xcode project.
+- With Expo, run `npx expo prebuild` again.
+- Refer: https://github.com/reclaimprotocol/reclaim-inapp-reactnative-sdk/blob/main/README.md#ios-build-issues
+
 ## 0.15.0
 
 - Make sure if you are using the latest versions of `ReclaimInAppSdk` cocoapod if you have overriden this dependency in your `Podfile`. Latest version on [cocoapods.org is 0.43.0](https://cocoapods.org/pods/ReclaimInAppSdk).

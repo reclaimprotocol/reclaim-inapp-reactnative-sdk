@@ -6,6 +6,9 @@ This guide explains how to install and set up the Reclaim InApp SDK for React Na
 
 - A [Reclaim account](https://dev.reclaimprotocol.org/explore) where you've created an app and have the app id, app secret.
 - A provider id that you've added to your app in [Reclaim Devtools](https://dev.reclaimprotocol.org/explore).
+- React Native 0.75 or later on iOS. The SDK installs the
+  [Reclaim iOS SDK](https://github.com/reclaimprotocol/reclaim-inapp-ios-sdk) with
+  Swift Package Manager, which needs React Native 0.75 or later.
 
 ## Example
 
@@ -100,6 +103,11 @@ cd ios/
 pod install
 ```
 
+`pod install` adds the [Reclaim iOS SDK](https://github.com/reclaimprotocol/reclaim-inapp-ios-sdk)
+Swift package to your Pods project, and adds a
+`[Reclaim] Embed Swift Package Frameworks` build phase to your app target to
+embed the SDK's frameworks. Commit the change to your Xcode project.
+
 #### IOS XCScheme Configuration
 
 Update Environment Variables for XCScheme
@@ -139,73 +147,3 @@ Update Environment Variables for XCScheme
 7. Try running the project again on a physical iOS device
 
 Now your React Native project is ready to use the Reclaim InApp SDK. You can follow the [usage documentation](https://github.com/reclaimprotocol/reclaim-inapp-reactnative-sdk/blob/main/README.md#usage) to learn how to integrate the SDK into your application.
-
-### Advanced iOS Setup
-
-#### Overriding SDK dependency in `Podfile` (Optional):
-
-- You can override the version of dependency when you wish to use a specific version of the SDK.
-- You can add a declaration in your `Podfile` to install the SDK from cocoapods, or from a specific git tag, head, commit, or branch.
-
-##### From cocoapods (recommended)
-
-```ruby
-# Cocoapods is the recommended way to install the SDK.
-pod 'ReclaimInAppSdk', '~> 0.43.0'
-```
-
-##### From a specific tag
-
-```ruby
-pod 'ReclaimInAppSdk', :git => 'https://github.com/reclaimprotocol/reclaim-inapp-ios-sdk.git', :tag => '0.43.0'
-```
-
-##### From git HEAD
-
-```ruby
-pod 'ReclaimInAppSdk', :git => 'https://github.com/reclaimprotocol/reclaim-inapp-ios-sdk.git'
-```
-
-##### From a specific commit
-
-```ruby
-pod 'ReclaimInAppSdk', :git => 'https://github.com/reclaimprotocol/reclaim-inapp-ios-sdk.git', :commit => 'eeb5a5484a5927217065e5c988fab8201cb2db2e'
-```
-
-##### From a specific branch
-
-```ruby
-pod 'ReclaimInAppSdk', :git => 'https://github.com/reclaimprotocol/reclaim-inapp-ios-sdk.git', :branch => 'main'
-```
-
-- After adding the dependency, your podfile may look like this:
-
-```ruby
-platform :ios, '13.0'
-
-# ... some podfile content (removed for brevity)
-
-target 'InappRnSdkExample' do
-  config = use_native_modules!
-
-  use_react_native!(
-    :path => config[:reactNativePath],
-    :app_path => "#{Pod::Config.instance.installation_root}/.."
-  )
-
-  # This is the line that you may need to add in your podfile.
-  pod 'ReclaimInAppSdk', '~> 0.43.0'
-
-  pre_install do |installer|
-    system("cd ../../ && npx bob build --target codegen")
-  end
-
-  # ... rest of the podfile. (removed for brevity)
-```
-
-3. Run `pod install` inside the `ios/` directory of your project.
-
-```sh
-cd ios/
-pod install
-```
