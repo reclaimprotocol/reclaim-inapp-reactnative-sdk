@@ -4,8 +4,10 @@ This guide explains how to install and set up the Reclaim InApp SDK for React Na
 
 ## Prerequisites
 
-- A [Reclaim account](https://dev.reclaimprotocol.org/explore) where you've created an app and have the app id, app secret.
-- A provider id that you've added to your app in [Reclaim Devtools](https://dev.reclaimprotocol.org/explore).
+- A backend that creates verification sessions with your organization secret
+  (`RECLAIM_ORG_SECRET`) from [Reclaim Builder](https://build.reclaimprotocol.org).
+  The secret stays on your backend; the app never needs it.
+- The ID of the provider to verify.
 - React Native 0.75 or later on iOS. The SDK installs the
   [Reclaim iOS SDK](https://github.com/reclaimprotocol/reclaim-inapp-ios-sdk) with
   Swift Package Manager, which needs React Native 0.75 or later.

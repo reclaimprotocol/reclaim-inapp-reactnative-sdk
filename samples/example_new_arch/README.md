@@ -4,7 +4,28 @@ This is a new [**React Native**](https://reactnative.dev) project, bootstrapped 
 
 > **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
 
-Don't forget to create `.env` file with reclaim app id and app secret from devtools. Refer [`.env.example`](./.env.example).
+To start a verification, create a session for the in-app SDK on your backend
+with Reclaim Builder, then paste its `verificationUrl` into the app and tap
+**Start Verification**. See
+[Start a verification](../../README.md#usage). The app needs no App ID or App Secret.
+
+This sample uses React Native 0.88. Its iOS app uses the UIScene life cycle
+(`SceneDelegate.swift` and the scene manifest in `Info.plist`), which iOS 27
+requires.
+
+## Test an unpublished SDK
+
+`npm install` installs `@reclaimprotocol/inapp-rn-sdk` from npm, so it fails
+until the version in `package.json` is published. To install the SDK from this
+repository instead, without changing `package.json`:
+
+```sh
+mkdir -p build && npm pack ../.. --pack-destination build
+npm install --no-save build/reclaimprotocol-inapp-rn-sdk-*.tgz
+```
+
+After the dependencies are installed, `./sync.sh` replaces the SDK with a new
+build of the repository.
 
 ## Step 1: Start Metro
 

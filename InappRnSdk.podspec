@@ -43,6 +43,18 @@ unless defined?(ReclaimInAppSdkEmbedFrameworks)
           codesign --force --sign "$EXPANDED_CODE_SIGN_IDENTITY" ${OTHER_CODE_SIGN_FLAGS:-} --preserve-metadata=identifier,entitlements "${destination}/${name}.framework"
         fi
       done
+
+      # Xcode processes the package's xcframeworks for both the package and the
+      # InappRnSdk pod, which builds into its own directory, and records each
+      # xcframework's signature in both places. Archiving copies every record
+      # into the archive's Signatures folder and fails on the second one ("an
+      # item with the same name already exists"), so keep only the package's.
+      for signature in "${BUILT_PRODUCTS_DIR}"/InappRnSdk/*.xcframework-*.signature; do
+        [ -f "$signature" ] || continue
+        if [ -f "${BUILT_PRODUCTS_DIR}/$(basename "$signature")" ]; then
+          rm -f "$signature"
+        fi
+      done
     SH
 
     def apply_on_post_install(installer)
@@ -97,7 +109,7 @@ Pod::Spec.new do |s|
   end
   spm_dependency(s,
     url: "https://github.com/reclaimprotocol/reclaim-inapp-ios-sdk.git",
-    requirement: { kind: "upToNextMinorVersion", minimumVersion: "0.45.0" },
+    requirement: { kind: "upToNextMinorVersion", minimumVersion: "0.46.1" },
     products: ["ReclaimInAppSdk"]
   )
 

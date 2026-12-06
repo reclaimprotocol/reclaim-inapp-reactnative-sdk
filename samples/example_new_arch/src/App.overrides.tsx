@@ -10,7 +10,7 @@ import {
   StatusBar,
 } from 'react-native';
 import { ReclaimVerification } from '@reclaimprotocol/inapp-rn-sdk';
-import Snackbar from 'react-native-snackbar';
+import { Snackbar } from 'react-native-snackbar';
 import { REACT_APP_RECLAIM_APP_ID, REACT_APP_RECLAIM_APP_SECRET, REACT_APP_RECLAIM_CAPABILITY_ACCESS_TOKEN } from '@env';
 
 const config = {
@@ -183,8 +183,9 @@ export default function App() {
       });
       return;
     }
-    console.assert(config.REACT_APP_RECLAIM_APP_ID, 'RECLAIM_APP_ID is not set');
-    console.assert(config.REACT_APP_RECLAIM_APP_SECRET, 'RECLAIM_APP_SECRET is not set');
+    if (!config.REACT_APP_RECLAIM_APP_ID || !config.REACT_APP_RECLAIM_APP_SECRET) {
+      console.warn('REACT_APP_RECLAIM_APP_ID and REACT_APP_RECLAIM_APP_SECRET must be set in .env');
+    }
     try {
       const verificationResult = await reclaimVerification.startVerification({
         appId: config.REACT_APP_RECLAIM_APP_ID ?? '',

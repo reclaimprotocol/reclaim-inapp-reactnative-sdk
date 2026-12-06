@@ -1,3 +1,23 @@
+## 0.46.1
+
+* Update protocol library with post quantum cryptography support.
+* Update build.reclaimprotocol.org support.
+* Fix the first verification after app start failing with `LateInitializationError`.
+* Build the iOS frameworks with Swift Package Manager (`flutter build swift-package`) instead
+  of CocoaPods, whose trunk is now read-only. Plugins now ship inside a single dynamic
+  `FlutterPluginRegistrant.xcframework` instead of one xcframework per plugin.
+* Stop publishing the iOS SDK to CocoaPods trunk. The iOS SDK is distributed with Swift Package
+  Manager only.
+* Build the Android SDK for Kotlin 2.2, so apps on Kotlin 2.1 and 2.2 (React Native 0.81 and newer)
+  no longer fail with "Module was compiled with an incompatible version of Kotlin".
+* Fix iOS archives failing with "an item with the same name already exists" for the SDK's
+  xcframework signatures.
+* Document Reclaim Builder as the way to start verifications (`startVerificationFromUrl` and
+  `startVerificationFromJson`); App ID and App Secret are now the legacy setup.
+* Update `samples/example_new_arch` to React Native 0.88 with the UIScene life cycle, which iOS 27
+  requires, and make the samples Builder-only.
+* Update `@react-native-community/cli` to 20.2.0, so `run-ios` finds the Simulator in Xcode 27.
+
 ## 0.43.0
 
 * Downgrade secure storage and permission handler to support older versions of android compile sdk requirement

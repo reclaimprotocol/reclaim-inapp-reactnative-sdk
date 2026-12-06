@@ -6,7 +6,9 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
 
 ## Get started
 
-1. Don't forget to create `.env` file with reclaim app id and app secret from devtools. Refer [`.env.example`](./.env.example).
+1. To start a verification, create a session for the in-app SDK on your backend
+   with Reclaim Builder, then paste its `verificationUrl` into the app. See
+   [Usage](../../README.md#usage). The app needs no App ID or App Secret.
 
 2. Install dependencies
 

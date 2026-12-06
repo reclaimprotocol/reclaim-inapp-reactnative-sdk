@@ -11,7 +11,11 @@ reclaimVerification.setOverrides({
 });
 ```
 
-For a complete example, see [App.overrides.tsx](https://github.com/reclaimprotocol/reclaim-inapp-reactnative-sdk/blob/main/example/src/App.overrides.tsx).
+For a complete example, see [App.overrides.tsx](../samples/example_new_arch/src/App.overrides.tsx).
+
+Builder sessions ignore the provider, app information, and session overrides:
+they use Builder's provider configuration, branding, and session lifecycle.
+Logging and feature overrides apply to both flows.
 
 ## Available Override Options
 

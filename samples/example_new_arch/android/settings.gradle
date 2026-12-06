@@ -2,8 +2,6 @@ pluginManagement { includeBuild("../node_modules/@react-native/gradle-plugin") }
 plugins { id("com.facebook.react.settings") }
 extensions.configure(com.facebook.react.ReactSettingsExtension){ ex -> ex.autolinkLibrariesFromCommand() }
 rootProject.name = 'example_new_arch'
-include ':app'
-includeBuild('../node_modules/@react-native/gradle-plugin')
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
     String flutterStorageUrl = System.env.FLUTTER_STORAGE_BASE_URL ?: "https://storage.googleapis.com"
@@ -17,8 +15,7 @@ dependencyResolutionManagement {
         maven {
             url "$flutterStorageUrl/download.flutter.io"
         }
-        maven {
-      url "/Users/mushaheedsyed/Projects/reclaimprotocol.org/inapp/reclaim_inapp_sdk_wrapper/inapp-sdks/build/android-sdk/dist/library/0.21.1/repo"
-    }
     }
 }
+include ':app'
+includeBuild('../node_modules/@react-native/gradle-plugin')

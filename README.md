@@ -12,8 +12,10 @@ This SDK allows you to integrate Reclaim's in-app verification process into your
 
 ## Prerequisites
 
-- A [Reclaim account](https://dev.reclaimprotocol.org/explore) where you've created an app and have the app id, app secret.
-- A provider id that you've added to your app in [Reclaim Devtools](https://dev.reclaimprotocol.org/explore).
+- A backend that creates verification sessions with your organization secret
+  (`RECLAIM_ORG_SECRET`) from [Reclaim Builder](https://build.reclaimprotocol.org).
+  The secret stays on your backend; the app never needs it.
+- The ID of the provider to verify.
 - React Native 0.75 or later on iOS. The SDK installs the
   [Reclaim iOS SDK](https://github.com/reclaimprotocol/reclaim-inapp-ios-sdk) with
   Swift Package Manager, which needs React Native 0.75 or later.
@@ -35,31 +37,80 @@ Choose the appropriate installation guide based on your project setup:
 
 ## Usage
 
-To use Reclaim InApp Sdk in your project, follow these steps:
+Your backend creates a verification session, and your app opens the session's
+`verificationUrl`. The app needs no app ID, app secret, or configuration.
 
-1. Import the `@reclaimprotocol/inapp-rn-sdk` package in your project file.
+### 1. Create the session on your backend
+
+Create one session per verification, with `verificationClientUrl` set to the
+in-app SDK's client, `https://build.reclaimprotocol.org/share/inapp-sdk`. Keep
+your organization secret (`RECLAIM_ORG_SECRET`) on the backend; never ship it
+in the app.
+
+```bash
+curl -X POST https://build.reclaimprotocol.org/verifications/sessions \
+  -H "authorization: Bearer $RECLAIM_ORG_SECRET" \
+  -H "content-type: application/json" \
+  -d '{
+    "providers": [{ "providerId": "<your-provider-id>" }],
+    "context": { "userId": "abc" },
+    "verificationClientUrl": "https://build.reclaimprotocol.org/share/inapp-sdk"
+  }'
+# → 201 { "id": "<sessionId>", "verificationUrl": "https://…?sessionId=<sessionId>&api=2", "status": "pending", … }
+```
+
+Or with the [`@reclaimprotocol/client`](https://www.npmjs.com/package/@reclaimprotocol/client)
+package (Node.js):
+
+```js
+import { ReclaimVerification, VerificationClient } from '@reclaimprotocol/client'
+
+const reclaim = ReclaimVerification.create({
+  orgSecret: process.env.RECLAIM_ORG_SECRET,
+})
+
+const session = await reclaim.sessions.create({
+  providers: [{ providerId: '<your-provider-id>' }],
+  context: { userId: 'abc' },
+  verificationClientUrl: VerificationClient.inAppSdk,
+})
+// Store session.id, then send session.verificationUrl to the app.
+```
+
+The session is bound to the Verification Client it was created for. If you
+omit `verificationClientUrl`, Builder creates a Portal session, and the app's
+requests fail with `403 x-reclaim-vc-id does not match this session`.
+
+The verified result is delivered to your backend's callback subscription, not
+returned by the app. Receive it with `reclaim.results.receive(...)` from the
+same package.
+
+### 2. Open it in the app
 
 ```js
 import { ReclaimVerification } from '@reclaimprotocol/inapp-rn-sdk';
-```
 
-2. Initialize the `ReclaimVerification` class to create an instance.
-
-```js
 const reclaimVerification = new ReclaimVerification();
+
+const verificationResult = await reclaimVerification.startVerificationFromUrl(verificationUrl);
+// The claimant finished. Your backend receives the verified result.
 ```
 
-3. Start the verification flow by providing the app id, secret and provider id.
+Or, if your backend returns the session id instead of a link, pass it with
+`api` set to `"2"` to `startVerificationFromJson`:
 
 ```js
-const verificationResult = await reclaimVerification.startVerification({
-    appId: config.REACT_APP_RECLAIM_APP_ID ?? '',
-    secret: config.REACT_APP_RECLAIM_APP_SECRET ?? '',
-    providerId: providerId,
+const verificationResult = await reclaimVerification.startVerificationFromJson({
+  api: '2',
+  sessionId,
 });
 ```
 
-The returned result is a [ReclaimVerification.Response] object. This object contains a response that has proofs, exception, and the sessionId if the verification is successful.
+- `sessionId` is the `id` from the session-creation response.
+- Add `diag: '1'` only if the session's `verificationUrl` contains `diag=1`.
+- A Builder link or JSON without a `sessionId`, or a Builder request that
+  fails, throws a `ReclaimVerificationException`. It never falls back to the
+  legacy flow.
 
 ### Exception Handling
 
@@ -114,6 +165,40 @@ error.sessionId
 error.reason
 error.innerError
 ```
+
+## Legacy: App ID and App Secret
+
+Apps that integrated before Builder start verifications with an App ID and App
+Secret from [Reclaim Devtools](https://dev.reclaimprotocol.org/explore). This
+flow ships the App Secret inside the app. Use Builder for new integrations.
+
+The steps are:
+
+1. Import the `@reclaimprotocol/inapp-rn-sdk` package in your project file.
+
+```js
+import { ReclaimVerification } from '@reclaimprotocol/inapp-rn-sdk';
+```
+
+2. Initialize the `ReclaimVerification` class to create an instance.
+
+```js
+const reclaimVerification = new ReclaimVerification();
+```
+
+3. Start the verification flow by providing the app id, secret and provider id.
+
+```js
+const verificationResult = await reclaimVerification.startVerification({
+    appId: config.REACT_APP_RECLAIM_APP_ID ?? '',
+    secret: config.REACT_APP_RECLAIM_APP_SECRET ?? '',
+    providerId: providerId,
+});
+```
+
+The returned result is a [ReclaimVerification.Response] object. This object contains a response that has proofs, exception, and the sessionId if the verification is successful.
+
+Errors are thrown as described in [Exception Handling](#exception-handling).
 
 ## Troubleshooting
 
