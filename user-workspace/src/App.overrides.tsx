@@ -6,7 +6,6 @@ import {
     TextInput,
     Button,
     ScrollView,
-    SafeAreaView,
     StatusBar,
     Clipboard,
     Pressable,
@@ -18,7 +17,8 @@ import type {
     InputModeOptions,
 } from 'react-native';
 import { ReclaimVerification } from '@reclaimprotocol/inapp-rn-sdk';
-import Snackbar from 'react-native-snackbar';
+import { Snackbar } from 'react-native-snackbar';
+import { SafeAreaView } from 'react-native-safe-area-context';
 // Duplicate ./.env.example.json to ./.env.json and enter your reclaim app id & secrets
 // Note: reclaim app id & secrets is not needed if you start verification at backend 
 import config from './.env.json';
