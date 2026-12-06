@@ -1,0 +1,15 @@
+{
+  "originHash" : "4672225e24d88a3d7bdacf1a0418c13504b8fefbb099c44dbc7b163ff636f006",
+  "pins" : [
+    {
+      "identity" : "reclaim-inapp-ios-sdk",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/reclaimprotocol/reclaim-inapp-ios-sdk.git",
+      "state" : {
+        "revision" : "75fb20a4464cfa0e7f7d385be77758624c962171",
+        "version" : "0.46.1"
+      }
+    }
+  ],
+  "version" : 3
+}

@@ -1,3 +1,1 @@
-module.exports = {
-    show: jest.fn(),
-};
+export const Snackbar = { show: jest.fn(), LENGTH_LONG: 0 };
