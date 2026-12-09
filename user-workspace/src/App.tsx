@@ -6,12 +6,12 @@ import {
   TextInput,
   Button,
   ScrollView,
-  SafeAreaView,
   StatusBar,
   Clipboard,
 } from 'react-native';
 import { ReclaimVerification } from '@reclaimprotocol/inapp-rn-sdk';
-import Snackbar from 'react-native-snackbar';
+import { Snackbar } from 'react-native-snackbar';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const reclaimVerification = new ReclaimVerification();
 
