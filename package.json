@@ -163,6 +163,10 @@
     "modulePathIgnorePatterns": [
       "<rootDir>/user-workspace/node_modules",
       "<rootDir>/lib/"
+    ],
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "<rootDir>/samples/"
     ]
   },
   "create-react-native-library": {
