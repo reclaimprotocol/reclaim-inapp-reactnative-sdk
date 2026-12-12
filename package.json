@@ -174,5 +174,11 @@
       "jest"
     ],
     "version": "0.59.0"
+  },
+  "resolutions": {
+    "glob@npm:^10.4.2": "npm:^14.0.9",
+    "glob@npm:^10.5.0": "npm:^14.0.9",
+    "glob@npm:^13.0.0": "npm:^14.0.9",
+    "glob@npm:^13.0.6": "npm:^14.0.9"
   }
 }
