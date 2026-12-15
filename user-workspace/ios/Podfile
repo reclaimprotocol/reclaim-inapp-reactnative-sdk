@@ -1,5 +1,3 @@
-ENV['RCT_NEW_ARCH_ENABLED'] = '1'
-
 # Resolve react_native_pods.rb with node to allow for hoisting
 require Pod::Executable.execute_command('node', ['-p',
   'require.resolve(
@@ -32,21 +30,5 @@ target 'InappRnSdkExample' do
       :mac_catalyst_enabled => false,
       # :ccache_enabled => true
     )
-    
-    # Fix for "call to consteval function... is not a constant expression"
-    installer.pods_project.targets.each do |target|
-      if target.name == 'fmt'
-        fmt_base_h = File.join(installer.sandbox.root, 'fmt', 'include', 'fmt', 'base.h')
-        if File.exist?(fmt_base_h)
-          content = File.read(fmt_base_h)
-          if content.include?('FMT_USE_CONSTEVAL 1')
-            puts "Patching fmt/base.h to disable consteval..."
-            patched_content = content.gsub('FMT_USE_CONSTEVAL 1', 'FMT_USE_CONSTEVAL 0')
-            File.chmod(0644, fmt_base_h)
-            File.write(fmt_base_h, patched_content)
-          end
-        end
-      end
-    end
   end
 end
